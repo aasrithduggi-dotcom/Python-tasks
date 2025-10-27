@@ -1,27 +1,38 @@
-def max_score(cards, i, j, memo):
-    if i > j:
-        return 0
-    if (i, j) in memo:
-        return memo[(i, j)]
+import numpy as np
+import matplotlib.pyplot as plt
 
-    # Choose the first card
-    pick_first = cards[i] + min(
-        max_score(cards, i+2, j, memo),   # Opponent picks i+1
-        max_score(cards, i+1, j-1, memo)  # Opponent picks j
-    )
-    # Choose the last card
-    pick_last = cards[j] + min(
-        max_score(cards, i+1, j-1, memo),  # Opponent picks i
-        max_score(cards, i, j-2, memo)     # Opponent picks j-1
-    )
+def simulate_coin_flips(n):
+    outcomes = np.random.choice(['Heads', 'Tails'], size=n)
+    heads = np.count_nonzero(outcomes == 'Heads')
+    tails = n - heads
+    print(f"\nCoin Flip Simulation ({n} flips):")
+    print(f"Heads: {heads} | Tails: {tails}")
+    print(f"Probability of Heads: {heads/n:.2f}")
+    print(f"Probability of Tails: {tails/n:.2f}")
+    
+    # Optional Visualization
+    plt.bar(['Heads', 'Tails'], [heads, tails], color=['gold', 'silver'])
+    plt.title('Coin Flip Outcomes')
+    plt.xlabel('Outcome')
+    plt.ylabel('Frequency')
+    plt.show()
 
-    memo[(i, j)] = max(pick_first, pick_last)
-    return memo[(i, j)]
 
-# Example usage
-cards = [3, 9, 1, 2]
-memo = {}
-max_points = max_score(cards, 0, len(cards)-1, memo)
+def simulate_dice_rolls(n):
+    outcomes = np.random.randint(1, 7, size=n)
+    counts = np.bincount(outcomes)[1:]  # Ignore index 0
+    print(f"\nDice Roll Simulation ({n} rolls):")
+    for i in range(6):
+        print(f"Face {i+1}: {counts[i]} ({counts[i]/n:.2f})")
+    
+    # Optional Visualization
+    plt.bar(range(1, 7), counts, color='skyblue')
+    plt.title('Dice Roll Outcomes')
+    plt.xlabel('Dice Face')
+    plt.ylabel('Frequency')
+    plt.show()
 
-print("Card sequence:", cards)
-print("Maximum points player 1 can achieve:", max_points)
+
+# Example Execution
+simulate_coin_flips(100)
+simulate_dice_rolls(1000)
